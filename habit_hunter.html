@@ -1,0 +1,111 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="habit_hunter.css">
+<link rel="icon" type="image/jpeg" href="Habit_hunter_img.jpeg">
+</head>
+<body>
+
+<!-- HELP OVERLAY -->
+<div class="help-overlay open" id="help-overlay" onclick="closeHelp(event)">
+  <div class="help-modal" id="help-modal">
+    <div class="help-header">
+      <div class="help-header-left">
+        <div class="help-header-icon">?</div>
+        <div>
+          <h2>SYSTEM GUIDE</h2>
+          <p>HUNTER BRIEFING â€” READ CAREFULLY</p>
+        </div>
+      </div>
+      <div class="help-header-actions">
+        <button class="help-skip" onclick="skipGuide()">Skip</button>
+        <button class="help-close" onclick="toggleHelp()">&#215;</button>
+      </div>
+    </div>
+
+    <div class="help-body">
+      <div class="guide-stage" id="guide-stage">
+        <div class="guide-step-head">
+          <div class="guide-step-num" id="guide-step-num">STEP 1 OF 6</div>
+          <div class="guide-step-title" id="guide-step-title">Add Your Daily Quest</div>
+        </div>
+        <div class="guide-step-desc" id="guide-step-desc">Type a habit in the input field and press <strong style="color:#7dd3fc">Enter</strong> or click <strong style="color:#7dd3fc">+ QUEST</strong>. These are your daily quests — you can add up to <strong style="color:#fbbf24">15 quests</strong> per day.</div>
+        <div class="guide-step-tip" id="guide-step-tip">Start here to add your first quest.</div>
+        <div class="guide-controls">
+          <button class="guide-btn" id="guide-prev" onclick="prevGuideStep()">Previous</button>
+          <button class="guide-btn primary" id="guide-next" onclick="nextGuideStep()">Next</button>
+        </div>
+      </div>
+      <div class="help-divider"></div>
+      <div class="help-section-label">◊ Tour Controls</div>
+      <div class="help-tip">
+        <span>◊ Use Next</span> — click Next to move through each feature highlight.<br><br>
+        <span>◊ Use Previous</span> — go back to review any step.<br><br>
+        <span>◊ Skip Tour</span> — click Skip to close the guide and return to the app.<br><br>
+        <span>◊ Quest Limit</span> — only <strong style="color:#fbbf24">15 quests</strong> are allowed at once.
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SYSTEM NOTIF -->
+<div class="sys-notif" id="sys-notif">
+  <div class="sys-notif-title">[ SYSTEM MESSAGE ]</div>
+  <div id="sys-msg"></div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-eyebrow">&#9670; HUNTER ASSOCIATION SYSTEM &#9670;</div>
+  <h1>HABIT HUNTER</h1>
+  <div class="header-date" id="today-label"></div>
+  <div class="profile-section">
+    <div class="profile-avatar">H</div>
+    <div class="profile-info">
+      <div class="profile-name">Hunter</div>
+      <div class="profile-level">Rank 1</div>
+    </div>
+  </div>
+  <button class="help-btn" onclick="toggleHelp()" title="How to use">?</button>
+</div>
+
+<!-- PLAYER CARD -->
+<div class="player-card">
+  <div class="player-top">
+    <div class="rank-emblem" id="rank-emblem" onclick="toggleRank()"></div>
+    <div class="player-info">
+      <div class="player-title">PLAYER STATUS</div>
+      <div class="player-name">HUNTER</div>
+      <div class="player-rank-name" id="rank-name"></div>
+      <div class="xp-next" id="xp-next"></div>
+    </div>
+  </div>
+  <div class="xp-row"><span class="xp-lbl">EXP</span><span class="xp-lbl" id="xp-pct"></span></div>
+  <div class="xp-bar-wrap"><div class="xp-bar-fill" id="xp-bar"></div></div>
+</div>
+
+<div class="stats-row" id="stats-row"></div>
+<div class="quote-box" id="quote-box"></div>
+
+<div class="add-row">
+  <input type="text" id="habit-input" placeholder="Enter new quest..." maxlength="40" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" />
+  <button onclick="addHabit()">+ QUEST</button>
+</div>
+<div class="validation-status" id="validation-status"></div>
+
+<div class="section-label">Daily Quests</div>
+<div id="habits-list"></div>
+
+<button class="rank-toggle-btn" id="rank-btn" onclick="toggleRank()">
+  &#9670; Rank Progression <span class="chevron">&#9650;</span>
+</button>
+<div class="rank-panel" id="rank-panel">
+  <div class="rank-panel-inner" id="rank-table-rows"></div>
+</div>
+
+<script src="habit_hunter.js" defer></script>
+</body>
+</html>
+
