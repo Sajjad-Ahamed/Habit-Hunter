@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, render_template
 from dotenv import load_dotenv
 import os
 import re
@@ -181,6 +181,9 @@ def add_cors_headers(response):
     response.headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'
     return response
 
+@app.route('/')
+def home():
+    return render_template('habit_hunter.html')
 
 @app.route('/health', methods=['GET'])
 def health_check():

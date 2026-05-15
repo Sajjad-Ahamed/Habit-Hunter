@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<link rel="stylesheet" href="habit_hunter.css">
+<<link rel="stylesheet" href="{{ url_for('static', filename='habit_hunter.css') }}">
 <link rel="icon" type="image/jpeg" href="Habit_hunter_img.jpeg">
 </head>
 <body>
@@ -105,7 +105,7 @@
   <div class="rank-panel-inner" id="rank-table-rows"></div>
 </div>
 
-<script src="habit_hunter.js" defer></script>
+<script src="{{ url_for('static', filename='habit_hunter.js') }}"></script>
 </body>
 </html>
 
